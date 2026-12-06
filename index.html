@@ -17,7 +17,7 @@
   <header class="topbar">
     <a class="monogram" href="#home" aria-label="Александр и Анита">A<span>♥</span>A</a>
     <nav aria-label="Навигация по приглашению">
-      <a href="#wedding">Свадебный день</a>
+      <a href="#wedding">План дня</a>
       <a href="#dresscode">Дресс-код</a>
       <a href="#place">Место</a>
     </nav>
@@ -36,7 +36,7 @@
           <span class="date-rule"></span>
           <span class="date-extra">СУББОТА<br>CHATEAU ARTWINE</span>
         </div>
-        <a class="text-link" href="#wedding">Детали свадебного дня <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#wedding">Детали свадебного дня <span class="painted-glyph" aria-hidden="true">↓</span></a>
       </div>
       <figure class="hero-photo">
         <img src="assets/alexander-anita-childhood.png" alt="Александр и Анита в детстве — в образе жениха и невесты" fetchpriority="high">
@@ -48,25 +48,25 @@
       <h2>Разделить с нами<br><em>начало новой главы</em></h2>
       <p class="welcome-copy">Мы собираемся в Кахетии — среди виноградников, гор и грузинского гостеприимства. Будем счастливы видеть вас на нашей свадьбе и разделить этот особенный день.</p>
       <div class="handwritten">we can’t wait to see you</div>
+      <svg class="child-doodle welcome-doodle" viewBox="0 0 100 62" aria-hidden="true"><path d="M47 48c-8-7-25-18-22-29 2-9 13-9 21 1 7-11 20-10 22-1 3 12-14 23-21 29Z"/><path d="M46 47c-6-6-20-15-18-26m22 27c7-8 19-16 17-26"/><path d="m12 13 5 5m-2-9-1 7m63 32 7 3m-2-8 1 7"/></svg>
     </section>
 
     <section class="weekend section-pad" id="wedding">
       <div class="section-heading page-width">
         <p class="eyebrow">25 сентября 2027 · суббота</p>
-        <h2>День нашей свадьбы</h2>
+        <h2>План дня</h2>
+        <p class="section-intro">Главное событие — наша свадьба. Будем вместе проживать этот день, не торопясь.</p>
       </div>
-      <div class="event-list page-width">
-        <article class="event-card wedding-day">
-          <div class="event-date"><span>25</span><small>СУББОТА<br>СЕНТЯБРЯ</small></div>
-          <div class="event-copy">
-            <p class="eyebrow">Главное событие</p>
-            <h3>Свадьба Александра и Аниты</h3>
-            <p>Церемония, ужин и праздник в Chateau Artwine — будем счастливы разделить этот день с вами.</p>
-          </div>
-          <div class="event-index">25 · 09 · 2027</div>
-        </article>
+      <div class="day-plan page-width">
+        <svg class="plan-connector connector-one" viewBox="0 0 90 40" aria-hidden="true"><path d="M4 10c13-9 24 17 42 8s17 1 34 3m-17-13c4 5 10 10 18 13-7 1-12 5-16 10"/><path d="M6 13c14-7 24 16 41 8s20 2 31 2"/></svg>
+        <svg class="plan-connector connector-two" viewBox="0 0 100 100" aria-hidden="true"><path d="M86 5c8 21-5 36-22 48S43 69 24 91m2-22c-4 8-4 15-2 22 7-5 13-7 21-8"/><path d="M82 8c9 20-6 34-21 46S43 70 28 86"/></svg>
+        <svg class="plan-connector connector-three" viewBox="0 0 90 40" aria-hidden="true"><path d="M5 8c15 7 19-4 34 4s21 17 44 14m-18-15c4 7 11 12 18 15-8 1-13 3-18 8"/><path d="M4 12c15 6 20-2 34 5s22 14 42 11"/></svg>
+        <article class="plan-step"><span class="plan-number">01</span><div><h3>Встречаемся в шато</h3><p>Знакомимся, обнимаемся и настраиваемся на наш день.</p></div><span class="plan-when">время уточняется</span></article>
+        <article class="plan-step"><span class="plan-number">02</span><div><h3>Церемония</h3><p>Самый важный момент — мы становимся семьёй.</p></div><span class="plan-when">время уточняется</span></article>
+        <article class="plan-step"><span class="plan-number">03</span><div><h3>Ужин и поздравления</h3><p>Будем праздновать, говорить тёплые слова и делить радость с близкими.</p></div><span class="plan-when">время уточняется</span></article>
+        <article class="plan-step"><span class="plan-number">04</span><div><h3>Торт и танцы</h3><p>Оставим место для сладкого, музыки и весёлого вечера.</p></div><span class="plan-when">время уточняется</span></article>
       </div>
-      <p class="schedule-note">Время и подробная программа свадебного дня появятся здесь чуть позже.</p>
+      <p class="schedule-note">Точное расписание добавим ближе к свадьбе.</p>
     </section>
 
     <section class="dresscode section-pad page-width" id="dresscode">
@@ -77,13 +77,14 @@
         <p class="decor-note"><strong>Декор свадьбы</strong> поддержит ту же гамму: тёплые сливочные и кофейные оттенки, шалфейная зелень и глубокий оливковый.</p>
       </div>
       <div class="palette" aria-label="Палитра дресс-кода и декора">
-        <div class="palette-color"><span class="swatch swatch-mocha"></span><span>Мокко</span></div>
-        <div class="palette-color"><span class="swatch swatch-chocolate"></span><span>Шоколад</span></div>
-        <div class="palette-color"><span class="swatch swatch-cream"></span><span>Кремовый</span></div>
-        <div class="palette-color"><span class="swatch swatch-sage"></span><span>Шалфей</span></div>
-        <div class="palette-color"><span class="swatch swatch-olive"></span><span>Оливковый</span></div>
-        <div class="palette-color"><span class="swatch swatch-moss"></span><span>Мох</span></div>
+        <div class="palette-color"><span class="swatch swatch-mocha"><svg class="swatch-doodle" viewBox="0 0 120 86" aria-hidden="true"><path d="M15 23c17-17 13 37 31 32S52 17 70 24s11 47 36 34"/><path d="M18 45c14-15 24 20 41 3s24-20 45-5"/><path d="M21 27c12 5 8 24 20 26m28-27c-11 13-6 28 4 33"/><path class="second-pass" d="M14 25c15-12 14 35 32 30m25-29c15 7 11 45 34 31"/></svg></span><span>Мокко</span></div>
+        <div class="palette-color"><span class="swatch swatch-chocolate"><svg class="swatch-doodle" viewBox="0 0 120 86" aria-hidden="true"><path d="M12 58c16-27 21 7 35-2s2-38 20-37 10 46 27 38 11-27 16-25"/><path d="M16 33c11 5 13 33 31 22s20-28 32-16 9 29 27 24"/><path d="M23 60c8-12 13-22 12-36m38-1c-8 12-5 28 4 38"/><path class="second-pass" d="M13 55c16-25 21 9 36-1s2-34 18-34 11 45 26 37"/></svg></span><span>Шоколад</span></div>
+        <div class="palette-color"><span class="swatch swatch-cream"><svg class="swatch-doodle" viewBox="0 0 120 86" aria-hidden="true"><path d="M11 49c14-18 17 13 34 4s5-34 22-34 13 34 26 33 13-12 17-22"/><path d="M17 29c13 2 11 33 30 25s23-23 34-9 13 24 26 16"/><path d="M25 54c5-12 7-20 2-31m39 0c-6 12-5 24 3 35m25-31c-5 9-5 18 2 25"/><path class="second-pass" d="M12 46c13-14 17 14 34 5s7-32 21-31 13 34 27 32"/></svg></span><span>Кремовый</span></div>
+        <div class="palette-color"><span class="swatch swatch-sage"><svg class="swatch-doodle" viewBox="0 0 120 86" aria-hidden="true"><path d="M13 62c18-27 11-43 27-43s11 39 29 33 6-37 23-38 9 30 18 37"/><path d="M16 34c13-6 18 31 35 24s18-22 30-12 13 22 28 11"/><path d="M28 61c8-16 9-28 3-37m39 31c-8-12-5-27 3-37m24 26c-8-10-7-21-2-29"/><path class="second-pass" d="M12 59c18-24 13-39 28-38s12 39 29 32 7-34 23-35"/></svg></span><span>Шалфей</span></div>
+        <div class="palette-color"><span class="swatch swatch-olive"><svg class="swatch-doodle" viewBox="0 0 120 86" aria-hidden="true"><path d="M10 28c15-14 17 35 34 32s5-42 23-39 10 38 27 34 10-19 18-25"/><path d="M14 53c13-19 22 14 38 1s20-24 31-10 14 18 29 7"/><path d="M31 27c-4 12-2 23 5 32m31-37c-8 11-6 24 2 34m28-31c-8 9-6 19 1 27"/><path class="second-pass" d="M10 31c15-12 16 32 34 28s7-39 23-36 11 37 27 31"/></svg></span><span>Оливковый</span></div>
+        <div class="palette-color"><span class="swatch swatch-moss"><svg class="swatch-doodle" viewBox="0 0 120 86" aria-hidden="true"><path d="M12 51c18-25 20 11 37 3s3-37 20-37 9 44 26 35 13-24 16-17"/><path d="M16 28c11 6 11 28 31 26s21-23 34-10 11 22 27 14"/><path d="M29 56c7-11 8-23 2-32m38-5c-8 14-7 26 3 36m26-35c-6 9-6 19 1 26"/><path class="second-pass" d="M13 48c16-22 19 12 36 3s5-34 20-33 10 43 26 33"/></svg></span><span>Мох</span></div>
       </div>
+      <svg class="child-doodle dresscode-doodle" viewBox="0 0 100 70" aria-hidden="true"><path d="M10 62c18-12 26-30 38-52m-35 47c19-9 36-8 53-19 9-6 15-12 22-25"/><path d="M30 39c-13 1-19-6-17-13 10-2 17 2 19 10m8-15c-5-12-1-20 7-21 6 8 3 16-4 23m7 13c4-13 14-16 21-11-1 10-8 15-20 15m10-15c0-11 7-17 14-15 2 9-3 15-12 18"/><path d="M12 63c20-11 28-29 40-50m-6 27c4-12 15-16 21-11"/></svg>
     </section>
 
     <section class="place page-width" id="place">
@@ -93,37 +94,37 @@
         <p class="place-description">Артана, Кахетия<br>Грузия</p>
         <p class="place-detail">Chateau Artwine — отель и винодельня в окружении виноградников и Кавказских гор. Здесь есть открытый бассейн, ресторан, террасы и винный погреб, где делают грузинские вина по традиционным методам.</p>
         <div class="transport-note">
-          <span class="transport-icon" aria-hidden="true">↗</span>
+          <span class="transport-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 25C10 17 17 12 27 5M17 6c3-1 7-1 10-1-1 4-1 7-1 10M6 27C12 19 18 14 27 7"/></svg></span>
           <p><strong>Трансфер из Тбилиси</strong><br>Для гостей будет организован трансфер до шато. Время и место сбора сообщим позже.</p>
         </div>
         <div class="place-actions">
-          <a class="button" href="https://maps.google.com/?q=Chateau+Artwine,+Artana,+Georgia" target="_blank" rel="noreferrer">Открыть на карте <span aria-hidden="true">↗</span></a>
-          <a class="venue-link" href="https://www.chateauartwine.ge/" target="_blank" rel="noreferrer">Сайт Chateau Artwine ↗</a>
+          <a class="button" href="https://maps.google.com/?q=Chateau+Artwine,+Artana,+Georgia" target="_blank" rel="noreferrer">Открыть на карте <span class="painted-glyph" aria-hidden="true">↗</span></a>
+          <a class="venue-link" href="https://www.chateauartwine.ge/" target="_blank" rel="noreferrer">Сайт Chateau Artwine <span class="painted-glyph" aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="gallery-carousel" aria-label="Фотографии Chateau Artwine">
         <div class="gallery-viewport" id="gallery-viewport" tabindex="0" aria-label="Фотогалерея Chateau Artwine">
           <div class="gallery-track" id="gallery-track">
             <figure class="gallery-slide" aria-hidden="false" data-caption="Шато в окружении виноградников Кахетии">
-              <img src="https://static.wixstatic.com/media/241850_f6ba85459e9e4569b82db7847ad33c2a~mv2.jpg/v1/fill/w_810%2Ch_540%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/241850_f6ba85459e9e4569b82db7847ad33c2a~mv2.jpg" alt="Здание Chateau Artwine среди виноградников и гор" loading="lazy">
+              <span class="venue-sticker"><img src="https://static.wixstatic.com/media/241850_f6ba85459e9e4569b82db7847ad33c2a~mv2.jpg/v1/fill/w_810%2Ch_540%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/241850_f6ba85459e9e4569b82db7847ad33c2a~mv2.jpg" alt="Здание Chateau Artwine среди виноградников и гор" loading="lazy"></span>
             </figure>
             <figure class="gallery-slide" aria-hidden="true" data-caption="Бассейн у шато в вечернем свете">
-              <img src="https://www.advantour.com/img/georgia/hotels/kakheti/chateau-artwine/pool2.jpg" alt="Открытый бассейн Chateau Artwine вечером" loading="lazy">
+              <span class="venue-sticker"><img src="https://www.advantour.com/img/georgia/hotels/kakheti/chateau-artwine/pool2.jpg" alt="Открытый бассейн Chateau Artwine вечером" loading="lazy"></span>
             </figure>
             <figure class="gallery-slide" aria-hidden="true" data-caption="Шато и бассейн с высоты">
-              <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/21/9a/de/6b/chateau-artwine.jpg?h=-1&amp;s=1&amp;w=700" alt="Вид сверху на Chateau Artwine, бассейн и сад" loading="lazy">
+              <span class="venue-sticker"><img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/21/9a/de/6b/chateau-artwine.jpg?h=-1&amp;s=1&amp;w=700" alt="Вид сверху на Chateau Artwine, бассейн и сад" loading="lazy"></span>
             </figure>
             <figure class="gallery-slide" aria-hidden="true" data-caption="Интерьер номера">
-              <img src="https://static.wixstatic.com/media/241850_45293a25d46d4c38b6ca962d5a04fdc4~mv2.jpg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/241850_45293a25d46d4c38b6ca962d5a04fdc4~mv2.jpg" alt="Номер Chateau Artwine с кирпичной стеной и кроватью" loading="lazy">
+              <span class="venue-sticker"><img src="https://static.wixstatic.com/media/241850_45293a25d46d4c38b6ca962d5a04fdc4~mv2.jpg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/241850_45293a25d46d4c38b6ca962d5a04fdc4~mv2.jpg" alt="Номер Chateau Artwine с кирпичной стеной и кроватью" loading="lazy"></span>
             </figure>
             <figure class="gallery-slide" aria-hidden="true" data-caption="Балконы шато и виды на долину">
-              <img src="https://static.wixstatic.com/media/241850_d39bccb2df2245cea863c55d560db462~mv2.jpg/v1/fill/w_980%2Ch_649%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/241850_d39bccb2df2245cea863c55d560db462~mv2.jpg" alt="Балкон Chateau Artwine с видом на долину и горы" loading="lazy">
+              <span class="venue-sticker"><img src="https://static.wixstatic.com/media/241850_d39bccb2df2245cea863c55d560db462~mv2.jpg/v1/fill/w_980%2Ch_649%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/241850_d39bccb2df2245cea863c55d560db462~mv2.jpg" alt="Балкон Chateau Artwine с видом на долину и горы" loading="lazy"></span>
             </figure>
           </div>
         </div>
         <p class="gallery-caption" id="gallery-caption" aria-live="polite">Шато в окружении виноградников Кахетии</p>
         <div class="gallery-controls">
-          <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="Предыдущая фотография">←</button>
+          <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="Предыдущая фотография"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 8c-7 1-14 5-22 9 7 3 14 6 22 7M12 9c-2 3-4 6-7 8 3 2 6 4 8 7"/><path d="M25 10c-7 1-13 5-19 8"/></svg></button>
           <div class="gallery-dots" role="group" aria-label="Выбрать фотографию">
             <button type="button" data-gallery-slide="0" aria-label="Фото 1 из 5" aria-current="true"></button>
             <button type="button" data-gallery-slide="1" aria-label="Фото 2 из 5"></button>
@@ -132,7 +133,7 @@
             <button type="button" data-gallery-slide="4" aria-label="Фото 5 из 5"></button>
           </div>
           <p class="gallery-count" aria-live="polite"><span id="gallery-current">01</span> / 05</p>
-          <button class="gallery-arrow" id="gallery-next" type="button" aria-label="Следующая фотография">→</button>
+          <button class="gallery-arrow" id="gallery-next" type="button" aria-label="Следующая фотография"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8c7 1 14 5 22 9-7 3-14 6-22 7M20 9c2 3 4 6 7 8-3 2-6 4-8 7"/><path d="M7 10c7 1 13 5 19 8"/></svg></button>
         </div>
       </div>
     </section>
@@ -141,32 +142,75 @@
       <p class="eyebrow">Главная дата</p>
       <h2>25 сентября 2027</h2>
       <p>Будем считать дни до нашей свадьбы в Кахетии.</p>
+      <svg class="child-doodle date-doodle" viewBox="0 0 80 74" aria-hidden="true"><path d="M39 17c13-1 23 10 23 22 0 13-9 22-22 22-12 0-22-10-21-22 1-12 9-21 20-22Z"/><path d="M39 17c14 0 24 11 23 23M18 37 7 35m12-8-9-6m17-5-4-10m23 11 5-10m9 21 10-3m-11 19 9 6m-25 8 2 10m-19-14-7 8"/><path d="M32 37h1m13 0h1m-15 10c6 7 13 7 18 0"/></svg>
       <div class="countdown" aria-label="Обратный отсчёт до свадьбы">
         <div><strong data-count="days">—</strong><span>дней</span></div>
         <div><strong data-count="hours">—</strong><span>часов</span></div>
         <div><strong data-count="minutes">—</strong><span>минут</span></div>
         <div><strong data-count="seconds">—</strong><span>секунд</span></div>
       </div>
-      <button class="button calendar-button" id="save-calendar" type="button">Сохранить дату свадьбы <span aria-hidden="true">↓</span></button>
+      <button class="button calendar-button" id="save-calendar" type="button">Сохранить дату свадьбы <span class="painted-glyph" aria-hidden="true">↓</span></button>
       <p class="calendar-feedback" id="calendar-feedback" aria-live="polite"></p>
     </section>
 
-    <section class="rsvp page-width">
-      <p class="eyebrow">До скорой встречи</p>
-      <h2>Александр <span>&</span> Анита</h2>
-      <p>С любовью и нетерпением ждём вас в Грузии.</p>
-      <a class="button telegram-button" href="https://t.me/+t4nDjyy23jQwOGE6" target="_blank" rel="noreferrer">
-        <span class="telegram-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" focusable="false">
-            <path d="m21 3-7.4 18-3.5-7.1L3 10.4 21 3Zm0 0L10.1 13.9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35"/>
+    <section class="gifts section-pad" id="gifts">
+      <div class="gifts-inner">
+        <div class="gift-doodle" aria-hidden="true">
+          <svg viewBox="0 0 140 150" fill="none">
+            <path d="M69 139c-4-19 5-34-1-51-4-12 5-21 4-34M71 100c-14-16-33-16-37-7 8 15 23 19 39 15M72 99c10-20 29-27 36-19-4 15-17 23-37 25" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M68 137c-2-18 7-33 1-48M70 101c-17-17-30-13-34-7M73 100c13-20 29-23 34-18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M70 53c-3-12-17-13-21-5-4 8 7 15 20 12-12 6-10 20-1 22 9 2 15-10 9-21 10 10 22 3 20-6-2-9-16-8-22 2 5-13-1-23-8-21-8 2-7 14 3 21Z" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M69 54c-5-13-16-11-18-4-2 7 8 12 18 11m9 0c10-12 19-5 17 2-2 6-11 6-17 1m-4-9c2-12-4-18-9-15-5 3-2 12 5 17m-3 7c-8 10-3 18 3 17 6-1 7-10 2-17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M25 29c8-1 13-7 12-14 3 8 8 12 17 12-8 2-12 8-12 16-2-8-7-13-17-14Zm60 87c6-1 10-5 10-11 2 6 6 9 12 9-6 2-9 6-9 12-2-6-6-9-13-10Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-        </span>
-        <span class="telegram-copy">Перейти в чат гостей</span>
-      </a>
-      <div class="rsvp-note">Информация о подтверждении участия и поездке будет добавлена совсем скоро.</div>
+        </div>
+        <p class="eyebrow">Маленькая просьба</p>
+        <h2>Подарки <em>от сердца</em></h2>
+        <p>Пожалуйста, не дарите нам цветы — мы не сможем увезти их с собой. Если захотите сделать подарок, будем рады вкладу в нашу общую мечту или небольшой вещи, которая поместится в чемодан.</p>
+        <span class="gift-signoff">главное — что вы рядом</span>
+      </div>
+    </section>
+
+    <section class="rsvp section-pad" id="rsvp">
+      <div class="rsvp-inner">
+        <p class="eyebrow">Дайте знать, пожалуйста</p>
+        <h2>Вы с нами?</h2>
+        <p class="rsvp-intro">Заполните короткую форму — ответы скопируются, и их можно будет отправить в наш чат гостей.</p>
+        <form class="rsvp-form" id="rsvp-form">
+          <label class="form-field">Ваше имя и фамилия<input name="guestName" autocomplete="name" required placeholder="Как к вам обращаться?"></label>
+          <fieldset class="form-field form-choice"><legend>Будете с нами 25 сентября?</legend>
+            <label><input type="radio" name="attendance" value="Да, буду!" required><span>Да, буду!</span></label>
+            <label><input type="radio" name="attendance" value="К сожалению, не получится"><span>Не получится</span></label>
+          </fieldset>
+          <label class="form-field" id="transfer-field">Понадобится трансфер из Тбилиси?
+            <select name="transfer" required><option value="" disabled selected>Выберите ответ</option><option>Да</option><option>Нет</option><option>Пока не знаю</option></select>
+          </label>
+          <label class="form-field">Есть ли пищевые ограничения или аллергии?<textarea name="food" rows="2" placeholder="Если нет — оставьте поле пустым"></textarea></label>
+          <label class="form-field">Что ещё нам важно знать?<textarea name="note" rows="2" placeholder="Например, вопрос по размещению"></textarea></label>
+          <button class="button rsvp-submit" type="submit">Скопировать ответ <span class="painted-heart" aria-hidden="true"><svg viewBox="0 0 32 30"><path d="M16 26C11 22 3 16 3 10c0-7 9-9 13-2 4-7 13-5 13 2 0 6-8 12-13 16Z"/><path d="M16 25C10 20 4 16 4 10"/></svg></span></button>
+        </form>
+        <p class="rsvp-feedback" id="rsvp-feedback" aria-live="polite">Данные не отправляются автоматически: после копирования вставьте ответ в чат гостей.</p>
+        <a class="button telegram-button" href="https://t.me/+t4nDjyy23jQwOGE6" target="_blank" rel="noreferrer">
+          <span class="telegram-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m21 3-7.4 18-3.5-7.1L3 10.4 21 3Zm0 0L10.1 13.9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35"/></svg></span>
+          <span class="telegram-copy">Открыть чат гостей</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="faq section-pad" id="faq">
+      <div class="faq-inner">
+        <p class="eyebrow">Чтобы было проще собраться</p>
+        <h2>Частые вопросы <span aria-hidden="true">?</span></h2>
+        <svg class="child-doodle faq-doodle" viewBox="0 0 120 62" aria-hidden="true"><path d="M9 35c1-10 10-16 20-12 5-11 19-12 25-2 11-2 18 6 16 15-1 8-8 11-18 10H22C13 46 8 42 9 35Zm70 1 5 4m-2-9v7m18-21 5 5m-2-9v7m5 31 4-4m-7 1h7"/><path d="M10 37c0-9 8-15 18-12 6-10 18-11 25-2"/></svg>
+        <details><summary>Когда и где встречаемся?</summary><p>25 сентября 2027 года в Chateau Artwine, деревня Артана, Кахетия, Грузия. Точное время начала праздника сообщим ближе к дате.</p></details>
+        <details><summary>Будет ли трансфер из Тбилиси?</summary><p>Да, для гостей планируется общий трансфер из Тбилиси. Место и время сбора, а также детали поездки мы сообщим дополнительно.</p></details>
+        <details><summary>Какой дресс-код?</summary><p>Природные оттенки: мокко, шоколадный, сливочный, шалфейный и оливковый. Подробнее — в разделе <a href="#dresscode">«Дресс-код»</a>.</p></details>
+        <details><summary>Что подарить и нужно ли приносить цветы?</summary><p>Цветы просим не приносить. Будем рады денежному подарку или небольшой вещи, которую удобно увезти в чемодане.</p></details>
+        <details><summary>Когда лучше подтвердить участие?</summary><p>Пожалуйста, заполните форму выше, как только определитесь: это поможет нам спланировать трансфер и подготовить праздник.</p></details>
+      </div>
     </section>
   </main>
 
-  <footer><span>A ♥ A</span><span>Свадьба · Кахетия · 25.09.2027</span><a href="#home">Наверх ↑</a></footer>
+  <footer><span>A ♥ A</span><span>Свадьба · Кахетия · 25.09.2027</span><a href="#home">Наверх <span class="painted-glyph" aria-hidden="true">↑</span></a></footer>
 </body>
 </html>

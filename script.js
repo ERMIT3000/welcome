@@ -84,6 +84,73 @@ function updateCountdown() {
 updateCountdown();
 window.setInterval(updateCountdown, 1000);
 
+const rsvpForm = document.querySelector("#rsvp-form");
+const rsvpFeedback = document.querySelector("#rsvp-feedback");
+const transferField = document.querySelector("#transfer-field");
+const transferSelect = rsvpForm?.elements.namedItem("transfer");
+const attendanceOptions = Array.from(rsvpForm?.querySelectorAll('[name="attendance"]') || []);
+
+function updateTransferQuestion() {
+  const attendance = rsvpForm?.querySelector('[name="attendance"]:checked')?.value;
+  const attending = attendance !== "К сожалению, не получится";
+  if (transferField) transferField.hidden = !attending;
+  if (transferSelect) {
+    transferSelect.required = attending;
+    if (!attending) transferSelect.value = "";
+  }
+}
+
+attendanceOptions.forEach((option) => option.addEventListener("change", updateTransferQuestion));
+
+function copyRsvpMessage(message) {
+  if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(message);
+  return Promise.reject(new Error("Clipboard API unavailable"));
+}
+
+function copyRsvpFallback(message) {
+  const temporaryField = document.createElement("textarea");
+  temporaryField.value = message;
+  temporaryField.setAttribute("readonly", "");
+  temporaryField.style.position = "fixed";
+  temporaryField.style.opacity = "0";
+  document.body.append(temporaryField);
+  temporaryField.select();
+  const copied = document.execCommand("copy");
+  temporaryField.remove();
+  if (!copied) throw new Error("Copy failed");
+}
+
+rsvpForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const answers = new FormData(rsvpForm);
+  const attendance = String(answers.get("attendance") || "");
+  const lines = [
+    "Ответ на приглашение Александра и Аниты",
+    "Имя: " + String(answers.get("guestName") || "").trim(),
+    "Участие: " + attendance,
+  ];
+  if (attendance !== "К сожалению, не получится") {
+    lines.push("Трансфер из Тбилиси: " + String(answers.get("transfer") || ""));
+  }
+  const food = String(answers.get("food") || "").trim();
+  const note = String(answers.get("note") || "").trim();
+  if (food) lines.push("Пищевые ограничения: " + food);
+  if (note) lines.push("Комментарий: " + note);
+  const message = lines.join("\n");
+
+  try {
+    await copyRsvpMessage(message);
+  } catch {
+    try {
+      copyRsvpFallback(message);
+    } catch {
+      if (rsvpFeedback) rsvpFeedback.textContent = "Не удалось скопировать ответ. Выделите и скопируйте данные вручную или напишите нам в чате.";
+      return;
+    }
+  }
+  if (rsvpFeedback) rsvpFeedback.textContent = "Ответ скопирован. Откройте чат гостей ниже и вставьте сообщение — оно ещё не отправлено.";
+});
+
 const saveCalendarButton = document.querySelector("#save-calendar");
 const calendarFeedback = document.querySelector("#calendar-feedback");
 saveCalendarButton?.addEventListener("click", () => {
