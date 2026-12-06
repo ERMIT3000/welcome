@@ -11,11 +11,15 @@ const galleryViewport = document.querySelector("#gallery-viewport");
 const gallerySlides = Array.from(document.querySelectorAll(".gallery-slide"));
 const galleryDots = Array.from(document.querySelectorAll("[data-gallery-slide]"));
 const galleryCurrent = document.querySelector("#gallery-current");
+const galleryCaption = document.querySelector("#gallery-caption");
 let activeGallerySlide = 0;
+let galleryCaptionTimer;
 
 function showGallerySlide(index) {
   if (!galleryTrack || gallerySlides.length === 0) return;
-  activeGallerySlide = (index + gallerySlides.length) % gallerySlides.length;
+  const nextSlide = (index + gallerySlides.length) % gallerySlides.length;
+  if (nextSlide === activeGallerySlide) return;
+  activeGallerySlide = nextSlide;
   galleryTrack.style.transform = "translateX(-" + (activeGallerySlide * 100) + "%)";
   gallerySlides.forEach((slide, slideIndex) => {
     slide.setAttribute("aria-hidden", String(slideIndex !== activeGallerySlide));
@@ -25,6 +29,15 @@ function showGallerySlide(index) {
     else dot.removeAttribute("aria-current");
   });
   if (galleryCurrent) galleryCurrent.textContent = String(activeGallerySlide + 1).padStart(2, "0");
+  if (galleryCaption) {
+    window.clearTimeout(galleryCaptionTimer);
+    galleryCaption.classList.add("is-fading");
+    const fadeDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 160;
+    galleryCaptionTimer = window.setTimeout(() => {
+      galleryCaption.textContent = gallerySlides[activeGallerySlide].dataset.caption || "";
+      galleryCaption.classList.remove("is-fading");
+    }, fadeDuration);
+  }
 }
 
 document.querySelector("#gallery-prev")?.addEventListener("click", () => showGallerySlide(activeGallerySlide - 1));
