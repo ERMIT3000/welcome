@@ -1,0 +1,102 @@
+const weddingDate = new Date("2027-09-25T00:00:00+04:00");
+const countdownParts = {
+  days: document.querySelector('[data-count="days"]'),
+  hours: document.querySelector('[data-count="hours"]'),
+  minutes: document.querySelector('[data-count="minutes"]'),
+  seconds: document.querySelector('[data-count="seconds"]'),
+};
+
+const galleryTrack = document.querySelector("#gallery-track");
+const galleryViewport = document.querySelector("#gallery-viewport");
+const gallerySlides = Array.from(document.querySelectorAll(".gallery-slide"));
+const galleryDots = Array.from(document.querySelectorAll("[data-gallery-slide]"));
+const galleryCurrent = document.querySelector("#gallery-current");
+let activeGallerySlide = 0;
+
+function showGallerySlide(index) {
+  if (!galleryTrack || gallerySlides.length === 0) return;
+  activeGallerySlide = (index + gallerySlides.length) % gallerySlides.length;
+  galleryTrack.style.transform = "translateX(-" + (activeGallerySlide * 100) + "%)";
+  gallerySlides.forEach((slide, slideIndex) => {
+    slide.setAttribute("aria-hidden", String(slideIndex !== activeGallerySlide));
+  });
+  galleryDots.forEach((dot, dotIndex) => {
+    if (dotIndex === activeGallerySlide) dot.setAttribute("aria-current", "true");
+    else dot.removeAttribute("aria-current");
+  });
+  if (galleryCurrent) galleryCurrent.textContent = String(activeGallerySlide + 1).padStart(2, "0");
+}
+
+document.querySelector("#gallery-prev")?.addEventListener("click", () => showGallerySlide(activeGallerySlide - 1));
+document.querySelector("#gallery-next")?.addEventListener("click", () => showGallerySlide(activeGallerySlide + 1));
+galleryDots.forEach((dot, index) => {
+  dot.addEventListener("click", () => showGallerySlide(index));
+});
+
+galleryViewport?.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") showGallerySlide(activeGallerySlide - 1);
+  if (event.key === "ArrowRight") showGallerySlide(activeGallerySlide + 1);
+});
+
+let touchStartX = null;
+galleryViewport?.addEventListener("pointerdown", (event) => {
+  if (event.pointerType === "touch") touchStartX = event.clientX;
+});
+galleryViewport?.addEventListener("pointerup", (event) => {
+  if (touchStartX === null) return;
+  const swipeDistance = event.clientX - touchStartX;
+  if (Math.abs(swipeDistance) > 45) {
+    showGallerySlide(activeGallerySlide + (swipeDistance < 0 ? 1 : -1));
+  }
+  touchStartX = null;
+});
+galleryViewport?.addEventListener("pointercancel", () => {
+  touchStartX = null;
+});
+
+function updateCountdown() {
+  const remaining = Math.max(0, weddingDate.getTime() - Date.now());
+  const values = {
+    days: Math.floor(remaining / 86400000),
+    hours: Math.floor((remaining / 3600000) % 24),
+    minutes: Math.floor((remaining / 60000) % 60),
+    seconds: Math.floor((remaining / 1000) % 60),
+  };
+
+  for (const [part, element] of Object.entries(countdownParts)) {
+    if (element) element.textContent = String(values[part]).padStart(2, "0");
+  }
+}
+
+updateCountdown();
+window.setInterval(updateCountdown, 1000);
+
+const saveCalendarButton = document.querySelector("#save-calendar");
+const calendarFeedback = document.querySelector("#calendar-feedback");
+saveCalendarButton?.addEventListener("click", () => {
+  const timestamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  const calendarEvent = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Alexander and Anita//Wedding Invitation//RU",
+    "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    "UID:alexander-anita-wedding-2027@invite.local",
+    "DTSTAMP:" + timestamp,
+    "DTSTART;VALUE=DATE:20270925",
+    "DTEND;VALUE=DATE:20270926",
+    "SUMMARY:Alexander & Anita — Wedding Day",
+    "LOCATION:Chateau Artwine, Artana, Kakheti, Georgia",
+    "DESCRIPTION:Wedding celebration of Alexander and Anita.",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+  const file = new Blob([calendarEvent], { type: "text/calendar;charset=utf-8" });
+  const downloadUrl = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = downloadUrl;
+  link.download = "Alexander-and-Anita-Wedding.ics";
+  link.click();
+  URL.revokeObjectURL(downloadUrl);
+  if (calendarFeedback) calendarFeedback.textContent = "Файл с датами готов — откройте его, чтобы добавить событие в календарь.";
+});
